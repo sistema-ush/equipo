@@ -640,7 +640,7 @@ function abrirPerfil(id,silencio){
   const desde=p.ing?(()=>{const d=new Date(p.ing+'T12:00:00');return MESES[d.getMonth()].toLowerCase()+' de '+d.getFullYear()})():'';
   $('#eqPerfil').innerHTML=`<button class="back" id="eqBack">← Volver al equipo</button>
   <div class="pf">${avh(id,'big')}<h2>${esc(tc(p.n))}</h2><div class="s">${esc(p.d?'Dueño':p.g)}</div>${p.c&&p.c.length?`<div class="cls"><span>Instructor de</span>${p.c.map(c=>`<b>${esc(c)}</b>`).join('')}</div>`:''}
-  <div class="dato">${nac?`<span>🎂 ${esc(nac)}</span>`:''}${desde?`<span>En el equipo desde ${esc(desde)}</span>`:''}</div>
+  <div class="dato">${nac?`<span>🎂 ${esc(nac)}</span>`:''}</div>
   ${q.fr?`<div class="frase">“${esc(q.fr)}”</div>`:''}</div>
   ${(q.h||[]).length?`<div class="card"><p class="sect">${soy?'Lo que te gusta':'Lo que le gusta'}</p><div class="hob">${q.h.map(h=>{const x=HOB.find(y=>y[0]===h);return `<span>${h} ${x?x[1]:''}</span>`}).join('')}</div></div>`:''}
   ${top.length?`<div class="card"><p class="sect">${soy?'Lo que más te reconoce el equipo':'Lo que más le reconoce el equipo'}</p>${top.map(x=>`<div class="vr" style="--c:${x.v.c}"><span>${esc(x.v.n)}</span><b>${x.n} ${EI}</b></div>`).join('')}</div>`:''}
