@@ -341,7 +341,7 @@ const perf=()=>S.perf[S.yo.id]||{};
 async function cargarPublico(){
   const pub=await leer(K.pub,null);
   if(!pub||!pub.personas||!pub.personas.length)return false;
-  S.gente=pub.personas;S.gente.forEach(p=>{if(p.g==='Los 3 gimnasios'){p.cf=1;p.g='Coordinador/a';}});S.por={};S.gente.forEach(p=>S.por[p.id]=p);
+  S.gente=pub.personas;S.gente.forEach(p=>{if(p.g==='Los 3 gimnasios'||p.g==='Coordinador/a'){p.cf=1;p.g='Coordinador/a';}});S.por={};S.gente.forEach(p=>S.por[p.id]=p);
   S.eventos=await leer(K.ev,[]);S.fechas=await leer(K.fe,[]);
   return true;
 }
