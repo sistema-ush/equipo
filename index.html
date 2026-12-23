@@ -625,7 +625,7 @@ function pintarEquipo(){
   $('#btnMiPerfil').className='btn cta'+(hecho?' off':'');
   $('#btnMiPerfil').innerHTML=hecho?'✏️ Editar mi perfil':'✨ Completá tu perfil<small>Tarda 30 segundos</small>';
   $('#eqFil').innerHTML=['Todos','Active','IM Studio','Impacto'].map(f=>`<button class="chip ${f===eqFil?'on':''}" data-ef="${f}">${f}</button>`).join('');
-  const l=S.gente.filter(p=>p.id!==S.yo.id&&(eqFil==='Todos'||p.g===eqFil||p.g==='Los 3 gimnasios')).sort((a,b)=>a.n.localeCompare(b.n));
+  const l=S.gente.filter(p=>p.id!==S.yo.id&&(eqFil==='Todos'||p.g===eqFil||p.cf)).sort((a,b)=>a.n.localeCompare(b.n));
   $('#eqGente').innerHTML=l.map(p=>{const q=S.perf[p.id]||{},h=q.h||[];return `<button class="pg" data-pf="${esc(p.id)}">${avh(p.id)}<div><b>${esc(tc(p.n))}</b><small>${esc(p.d?'Dueño':p.g)}${p.c&&p.c.length?' · '+esc(p.c.join(' · ')):''}</small></div>${h.length?'<span class="ok">'+h.slice(0,3).join(' ')+'</span>':''}</button>`}).join('')||'<div class="vacio">No hay nadie para mostrar.</div>';
   if(eqSub==='perfil'&&eqPid)abrirPerfil(eqPid,true);
 }
