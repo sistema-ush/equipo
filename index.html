@@ -457,7 +457,7 @@ function pintarEspeciales(){
   if(popId){const e=$('#card-'+popId);if(e){e.classList.add('pop');$('#velo').classList.remove('hidden');}else{popId=null;$('#velo').classList.add('hidden');}}
   const g=graciasPend();const el=$('#gracias');
   el.classList.toggle('hidden',!g.length);
-  el.innerHTML=g.map(x=>`<div class="gx"><div class="gh"><span>🥂</span><b>Gracias por ser parte</b></div><div class="ge">${esc(x.t)}</div>${x.m?`<div class="gm">${esc(x.m)}</div>`:''}<button class="btn" data-gcerrar="${esc(x.id)}">Cerrar</button></div>`).join('');
+  el.innerHTML=g.map(x=>`<div class="gx">${x.t?`<div class="gh"><b>${esc(x.t)}</b></div>`:''}${x.m?`<div class="gm">${esc(x.m)}</div>`:''}<button class="btn" data-gcerrar="${esc(x.id)}">Cerrar</button></div>`).join('');
 }
 const vistos=new Set();
 function pintarTira(){
